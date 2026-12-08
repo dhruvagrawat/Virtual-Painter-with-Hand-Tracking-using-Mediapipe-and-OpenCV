@@ -1,25 +1,36 @@
-# Virtual-Painter-with-Hand-Tracking-using-Mediapipe-and-OpenCV
-Introduction:
-This project uses Mediapipe and OpenCV to create a virtual painter that allows the user to draw on a canvas by tracking the movements of their hand. This project can be used as a fun way to create digital art or as a tool for individuals who have difficulty with traditional painting tools.
+# Virtual Painter: draw in the air with hand tracking
 
-Requirements:
+Hold your hand up to the webcam and draw with your index finger. MediaPipe tracks your hand,
+and OpenCV paints your strokes onto a canvas laid over the live video.
 
-Python 3.x
-OpenCV
-Mediapipe
-Installation:
+## How it works
 
-Clone or download the project from Github
-Install the required packages using pip:
-pip install opencv-python
-pip install mediapipe
-Usage:
+```
+webcam frame ─► mirror ─► MediaPipe Hands ─► wrist + index-fingertip landmarks
+                                                   │
+                       finger extended? (fingertip far enough from wrist)
+                             │ yes                        │ no
+                draw a line from the last point     lift the "pen"
+                             └────────────► canvas ◄──────┘
+                                              │
+                         blend canvas over the frame (50 %) ─► window
+```
 
-Run the code in a Python environment or IDE (e.g. PyCharm)
-Hold your hand up to the webcam and move your index finger to draw on the canvas
-Press 'q' to exit the program
-Contributing:
-Contributions are welcome! If you find any issues or have any suggestions for improvement, please create a pull request.
+- **Pen down:** index finger stretched out (fingertip more than 40 px from the wrist) and above the bottom strip of the frame
+- **Pen up:** curl your finger in, or move it to the bottom of the frame
+- Strokes are red, 5 px wide; press **q** to quit
 
-License:
-This project is licensed under the MIT License. Please see the LICENSE file for details.
+## Run it
+
+```bash
+pip install opencv-python mediapipe numpy
+python VirtualPainter.py
+```
+
+Needs Python 3 and a webcam. It runs in real time on modest laptops.
+
+## Ideas to extend it
+
+- A colour palette at the top of the frame, picked by hovering a finger
+- An eraser gesture (two fingers up)
+- Save the canvas as a PNG
